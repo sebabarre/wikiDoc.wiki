@@ -1,0 +1,72 @@
+Commandes Utiles
+================
+:toc:
+
+== Bash
+
+&::
+Un *&* à la fin d'une commande exécutera celle-ci en arrière-plan.
+>::
+Redirige la sortie dans un fichier
+>>::
+Redirige la sortie à la fin d'un fichier
+2>::
+Redirige les erreurs
+2>&1::
+Redirige les erreurs vers la sortie standard
+<::
+Lire depuis un fichier
+<<::
+Lire depuis le clavier progressivement
+|::
+Chaîne les commandes (la sortie de la commande 1 devient l'entrée de la commande 2)
+== Users
+
+=== Lister les users
+.Tous les users (y compris system)
+----
+cut -d: -f1 /etc/passwd
+----
+NOTE: *-d* indique le delimiter, *-f1* indique d'afficher le premier groupe
+
+.Tous les users (sauf ceux system)
+----
+cat /etc/passwd |grep "/home" |cut -d: -f1
+----
+
+=== Lister les groupes
+----
+groups
+----
+
+== Le fichier fstab
+Le fichier /etc/fstab liste les partitions qui seront montées au démarrage ou à la connexion du périphérique, avec toujours les mêmes options. 
+Il est composé de plusieurs lignes décrivant chacune les conditions de montage de chaque système de fichier.
+
+----
+<file system> <mount point>   <type>  <options>       <dump>  <pass>
+----
+
+IMPORTANT: Si un point de montage contient un espace, il doit être remplacé dans /etc/fstab par \040
+
+== Travail sur fichiers
+=== unzip
+Unzip permet d'extraire le contenu d'un .zip. Par defaut, il l'extrait dans le répertoire courant. Il faut spécifier un répertoire de destination avec l'option -d
+
+----
+unzip /tmp/VISU-4.0.0/Visu-02.04.02.01-SNAPSHOT.zip -d/tmp/VISU-4.0.0/
+----
+
+== Process
+=== Lister les process
+
+----
+ps -ef 
+ps -ef | grep filtre
+----
+
+=== Tuer un process
+
+----
+sudo kill -9 PID
+----

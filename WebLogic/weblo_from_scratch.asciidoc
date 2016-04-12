@@ -3,7 +3,8 @@ WebLogic From Scratch
 :toc:
 
 == Overview
-image:overview.png[] +
+image:overview.png[] 
+
 Domain::
 Groupe logique de servers WL qui sont managés comme une seule resource
 Machine::
@@ -300,3 +301,37 @@ image:dtb.png[]
 
 NOTE: le Domain Template Builder est un GUI qui se lance avec la commande *config_builder.sh* disponible dans *<WL_HOME>/common/bin*
 
+== Vue d'ensemble
+=== Quel outil pour quelle tâche ?
+|====
+|Créer un domaine |Le Wizard Configuration. Pour automatiser une création, utiliser un script WLST (WebLogic Scripting Tool), ou fichier XML
+|Migrer d'un environnement de dev à un environnement de prod |La commande pack du DomainTemplate Builder
+|Configurer une connection à une BDD ou à d'autres systèmes | Via la console d'admin ou par WLST
+|Manager le cycle de vie du serveur |Le Node Manager (outil de contrôle à distance indépendant des serveurs admin et managés) ou par WLST
+|Déployer une application | La console d'administration ou par WLST.
+|====
+
+=== Vue d'ensemble des outils du système d'administration
+|====
+|WebLogic Server Administration Console | Application web hébergée par le serveur admin. Utilisée pour manager et monitorer les domaines actifs.
+|Fusion Middleware Control | WLS peut aussi être managé via Fusion Middleware Control
+|WebLogic Scripting Tool |Interface de script en ligne de commande qui permet de managé et de monitorer des domaines WLS actifs ou inactifs. Script basé sur Jython
+|Configuration Wizard |Il créé la structure de dossiers approprié pour un domaine, un fichier config.xml, et des scripts à utiliser pour démarrer les serveurs du domaine. Le Wizard utilise des templates pour créer des domaines
+|Configuration Template Builder | Permet de créer facilement des templates
+|====
+
+=== Démarrer la console
+. Démarrer le serveur d'administration
+. Aller dans 
+----
+http://hostname:port/console
+----
+NOTE: Le port par défaut est 7001.
+Les user/mdp ont normalement été définis lors de l'installation
+
+== Tips
+=== Connaître la version de weblogic :
+
+----
+nano `find / -name "registry.xml" 2>/dev/null`
+----
