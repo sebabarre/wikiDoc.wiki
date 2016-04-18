@@ -47,7 +47,17 @@ w: write (modification du fichier/dossier) +
 x: execute 
 
 ==== Attribution des droits avec les chiffres
-image:calcul.png[] ex: pour être le seul autorisé à lire et éditer un fichier : chmod 600 monfichier.txt +
+image:calcul.png[]  + 
+
+.pour être le seul autorisé à lire et éditer un fichier : 
+----
+chmod 600 monfichier.txt
+----
+.modification récursive sur tous les fichiers/dossiers contenus dans /applis
+----
+chmod -R 775 /applis
+----
+
 
 ==== Attribution des droits avec les lettres
 u => user +
