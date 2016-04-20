@@ -20,24 +20,6 @@ Lire depuis un fichier
 Lire depuis le clavier progressivement
 |::
 Chaîne les commandes (la sortie de la commande 1 devient l'entrée de la commande 2)
-== Users
-
-=== Lister les users
-.Tous les users (y compris system)
-----
-cut -d: -f1 /etc/passwd
-----
-NOTE: *-d* indique le delimiter, *-f1* indique d'afficher le premier groupe
-
-.Tous les users (sauf ceux system)
-----
-cat /etc/passwd |grep "/home" |cut -d: -f1
-----
-
-=== Lister les groupes
-----
-groups
-----
 
 == Le fichier fstab
 Le fichier /etc/fstab liste les partitions qui seront montées au démarrage ou à la connexion du périphérique, avec toujours les mêmes options. 

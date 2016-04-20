@@ -74,4 +74,26 @@ chmod g+w monfichier.txt
 
 TIP: l'option *-R* fonctionne dans ces 2 cas pour affecter récursivement
 
+== Gestion des users 
 
+=== Lister les users
+.Tous les users (y compris system)
+----
+cut -d: -f1 /etc/passwd
+----
+NOTE: *-d* indique le delimiter, *-f1* indique d'afficher le premier groupe
+
+.Tous les users (sauf ceux system)
+----
+cat /etc/passwd |grep "/home" |cut -d: -f1
+----
+
+=== Lister les groupes
+Groupes auquel le user appartient :
+----
+groups
+----
+
+=== Donner le droit root à un user
+Ceci s'effectue avec la commande *visudo*, qui lance un éditeur VI(m) optimisé pour sudo et qui va modifier le fichier /etc/sudoers +
+On peut aussi editer ce fichier en sudo avec un autre editeur
