@@ -52,3 +52,27 @@ ps -ef | grep filtre
 ----
 sudo kill -9 PID
 ----
+
+== Networking
+=== hostname
+*hostname* with no options displays the machine's hostname +
+*hostname –d* displays the domain name the machine belongs to +
+*hostname –f* displays the fully qualified host and domain name +
+*hostname –i* displays the IP address for the current machine +
+
+=== netstat
+*netstat -nap | grep port* will display process id of application which is using that port +
+*netstat -a* or *netstat –all* will display all connections including TCP and UDP +
+*netstat --tcp* or *netstat –t* will display only TCP connection +
+*netstat --udp* or *netstat –u* will display only UDP connection +
+*netstat -g* will display all multicast network subscribed by this host. +
+
+=== traceroute
+A handy utility to view the number of hops and response time to get to a remote system or website is traceroute. Again you need an internet connection to make use of this tool.
+
+=== telnet
+Connects destination host via the telnet protocol, if telnet connection establishes on any port means connectivity between two hosts is working fine.
+----
+telnet hostname port
+----
+

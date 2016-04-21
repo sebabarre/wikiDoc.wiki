@@ -335,3 +335,28 @@ Les user/mdp ont normalement été définis lors de l'installation
 ----
 nano `find / -name "registry.xml" 2>/dev/null`
 ----
+
+=== Lancer l'IHM de création de domaine depuis SSH
+==== Installer et configurer un serveur X
+Installer  Xming,  puis  ses  fonts  sur  une  machine  cliente  Windows  :  *\\pluto-
+bdx\public\CRCI\installations\Developpement\Xming* +
+Editer  le  fichier  *C:\Program  Files  (x86)\Xming\X0.hosts*,  en  ajoutant  une  ligne  correspondant  à
+l’adresse IP de votre serveur Linux distant. +
+Exécuter ensuite XLaunch (utiliser la configuration par défaut). +
+Noter l’IP de cette machine Windows, exemple dans notre cas : 10.33.33.70
+
+==== Se connecter au serveur distant en SSH
+Se connecter en SSH sur le serveur nécessitant l’installation graphique (exemple : serveur Oracle). +
+
+WARNING: Il faut utiliser Putty, ça ne fonctionne pas avec mRemote. Dans Putty, il faut activer le X11 forwarding : Déplier Connection > SSH > X11, cliquer sur 'Enable X&& forwarding' et renseigner *localhost:0.0* dans 'X display location'
+
+Une fois connecté en SSH, exécuter la commande suivante : +
+----
+export DISPLAY=10.33.33.71:0.0
+----
+Par  défaut,  l’identifiant  du  DISPLAY  est  0.0,  pour  le  vérifier  il  suffit  de  pointer  sa  souris  sur  l’icône
+Xming dans la barre des tâches de la machine Windows. +
+
+Il suffit maintenant d'exécuter la commande qui lance l'interface graphique.
+
+WARNING: Il faut vérifier que dans */etc/ssh/sshd_config* la ligne *X11Forwarding yes* est renseignée.
