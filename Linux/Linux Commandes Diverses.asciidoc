@@ -76,3 +76,7 @@ Connects destination host via the telnet protocol, if telnet connection establis
 telnet hostname port
 ----
 
+== Espace disque
+----
+df -h
+----

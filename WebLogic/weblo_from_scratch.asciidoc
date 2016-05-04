@@ -329,6 +329,10 @@ http://hostname:port/console
 NOTE: Le port par défaut est 7001.
 Les user/mdp ont normalement été définis lors de l'installation
 
+== Création de domaine 
+
+
+
 == Tips
 === Connaître la version de weblogic :
 
