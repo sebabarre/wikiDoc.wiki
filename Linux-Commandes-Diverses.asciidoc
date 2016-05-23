@@ -80,3 +80,9 @@ telnet hostname port
 ----
 df -h
 ----
+
+== Instance Oracle
+.Trouver le nom des instances Oracle en cours
+----
+ps -ef | grep pmon
+----
